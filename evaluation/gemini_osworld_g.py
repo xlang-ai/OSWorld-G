@@ -279,15 +279,16 @@ class BenchmarkRunner:
         instances = []
         idx = 0
         items_to_predict = []
-        cached_results = []
+        keyed_items = [
+            (f"{item['id']}_{item['annotation_id']}", item) for item in items
+        ]
         accuracy_dict_group = {}
         classification_result = {}
         with open(self.classification_path, "r") as f:
             classification_result = json.load(f)
 
-        for item in items:
+        for cache_key, item in keyed_items:
             instance_group_list = []
-            instance_id = f"{item['id']}_{item['annotation_id']}"
             for cls_type, classification_items in classification_result[
                 "classified"
             ].items():
@@ -315,10 +316,7 @@ class BenchmarkRunner:
                         }
                     accuracy_dict_group[instance_group]["total"] += 1
 
-            cache_key = f"{item['id']}_{item['annotation_id']}"
-
             if cache_key in predictions_cache:
-                cached_results.append(predictions_cache[cache_key])
                 continue
 
             self.model.task_dict["grounding"]["test"][str(idx)] = item["image"]
@@ -359,7 +357,6 @@ class BenchmarkRunner:
             for (cache_key, _), response in zip(items_to_predict, responses):
                 if response is not None:
                     predictions_cache[cache_key] = response.strip()
-                    cached_results.append(response.strip())
 
             with open(cache_file, "w") as f:
                 json.dump(predictions_cache, f)
@@ -369,7 +366,10 @@ class BenchmarkRunner:
         correct_list = []
         refusal_list = []
 
-        for i, (response, item) in enumerate(zip(cached_results, items)):
+        for cache_key, item in keyed_items:
+            response = predictions_cache.get(cache_key)
+            if response is None:
+                continue
             predicted_coords = (
                 parse_coordinates_from_bbox_prompt(response, item)
                 if args.prompt_type == "bbox"
