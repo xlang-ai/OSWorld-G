@@ -64,7 +64,7 @@ We provide our OSWorld-G benchmark with original instructions (`benchmark/OSWorl
 
 For instructions on running evaluations, please refer to the [Evaluation](#-evaluation) section and `README.md` in the `evaluation` folder.
 
-Community result (self-reported, original instructions): [Gemma 4 26B-A4B with Mixture C at half strength](https://github.com/ColinM-sys/OSWorld-G/tree/217f57bfdbb86db1d83466dba2750f82fed9f3b2/community/gemma4) scored **59.22%** (334/564), including 15/54 refusal cases.
+Community result (self-reported, original instructions): [Gemma 4 26B-A4B with Mixture C at half strength](https://github.com/ColinM-sys/OSWorld-G/tree/6a4ad4b3b4068fe95e2b421f69e3ea956bb118d0/community/gemma4) scored **59.22%** (334/564), including 15/54 refusal cases.
 
 ## 🗄️ Dataset--Jedi
 
