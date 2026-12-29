@@ -1,0 +1,43 @@
+{
+  "model": "Navi (Qwen3.5-397B)",
+  "split": "original (benchmark/OSWorld-G.json)",
+  "evaluated": 564,
+  "overall_564": {
+    "hits": 433,
+    "total": 564,
+    "acc_pct": 76.77
+  },
+  "overall_510_no_refusal": {
+    "hits": 411,
+    "total": 510,
+    "acc_pct": 80.59
+  },
+  "buckets": {
+    "text_matching": {
+      "hits": 208,
+      "total": 240,
+      "acc_pct": 86.67
+    },
+    "element_recognition": {
+      "hits": 256,
+      "total": 306,
+      "acc_pct": 83.66
+    },
+    "layout_understanding": {
+      "hits": 205,
+      "total": 239,
+      "acc_pct": 85.77
+    },
+    "fine_grained_manipulation": {
+      "hits": 100,
+      "total": 135,
+      "acc_pct": 74.07
+    },
+    "refusal": {
+      "hits": 22,
+      "total": 54,
+      "acc_pct": 40.74
+    }
+  },
+  "predictions_sha256": "2d8abb12627b9124f66436375f0bc9f9fbcd8d9c5618a962abc2ea7d8ee6d22b"
+}
