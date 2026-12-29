@@ -66,11 +66,12 @@ For instructions on running evaluations, please refer to the [Evaluation](#-eval
 
 ### Community-reported results
 
-Self-reported results on `benchmark/OSWorld-G.json` (all 564 original instructions). Per-sample predictions are provided for independent rescoring. The 564 column scores the 54 refusal items using the benchmark's rule (correct when both predicted coordinates are negative).
+Self-reported results on `benchmark/OSWorld-G.json` (original) and `benchmark/OSWorld-G_refined.json` (refined) across all 564 items. Per-sample predictions are provided for independent rescoring. The 564 column scores the 54 refusal items using the benchmark's rule (correct when both predicted coordinates are negative).
 
-| Model | Overall (510, refusal excluded) | Overall (564) | Text Matching | Element Recognition | Layout Understanding | Fine-grained Manipulation | Refusal | Predictions / Protocol |
-|---|---|---|---|---|---|---|---|---|
-| Navi (`Qwen3.5-397B`, training-free) | 80.59 | 76.77 | 86.67 | 83.66 | 85.77 | 74.07 | 40.74 | [`community/navi/predictions.json`](community/navi/predictions.json) (564/564 uniform evaluation, stock general-purpose VLM, temp 0) |
+| Model | Split | Overall (510, refusal excluded) | Overall (564) | Text Matching | Element Recognition | Layout Understanding | Fine-grained Manipulation | Refusal | Predictions |
+|---|---|---|---|---|---|---|---|---|---|
+| Navi (`Qwen3.5-397B`, training-free) | Original | 80.59 | 76.77 | 86.67 | 83.66 | 85.77 | 74.07 | 40.74 | [`community/navi/predictions.json`](community/navi/predictions.json) |
+| Navi (`Qwen3.5-397B`, training-free) | Refined | 86.67 | 82.62 | 90.00 | 90.85 | 90.38 | 77.04 | 44.44 | [`community/navi/predictions_refined.json`](community/navi/predictions_refined.json) |
 
 ## 🗄️ Dataset--Jedi
 
